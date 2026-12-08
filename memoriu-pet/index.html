@@ -61,6 +61,23 @@ body.narrow .inc{grid-template-columns:1fr}
 body.locked{overflow:hidden}
 @media(min-width:900px){body:not(.force-mobile){zoom:1.12}}
 @media(prefers-reduced-motion:reduce){#app{transition:none}}
+
+.kpis{display:grid;grid-template-columns:repeat(5,1fr);gap:12px;margin-top:26px}
+.kpi{background:var(--card);border:1px solid var(--line);border-top:3px solid var(--primary);border-radius:12px;padding:14px 14px 12px}
+.kpi b{display:block;font-family:'Red Hat Display';font-weight:900;font-size:24px;color:var(--primary);line-height:1.1}
+.kpi span{display:block;font-size:12.5px;color:var(--muted);margin-top:4px}
+.ben{display:grid;grid-template-columns:repeat(2,1fr);gap:14px}
+.ben-card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:18px 20px}
+.ben-card h3{font-size:16px;margin-bottom:6px}
+.ben-card p{font-size:14px;color:var(--muted)}
+.ben-card ul{list-style:none;margin-top:10px}
+.ben-card li{font-size:13.5px;padding:3px 0 3px 18px;position:relative}
+.ben-card li::before{content:"";position:absolute;left:0;top:11px;width:8px;height:2px;background:var(--secondary)}
+.ben-card li b{font-weight:700}
+body.narrow .kpis{grid-template-columns:repeat(2,1fr)}
+body.narrow .kpis .kpi:last-child{grid-column:1/-1}
+body.narrow .ben{grid-template-columns:1fr}
+@media(max-width:900px){.kpis{grid-template-columns:repeat(3,1fr)}}
 </style>
 </head>
 <body class="locked">
@@ -81,24 +98,49 @@ body.locked{overflow:hidden}
 <div id="app">
   <div class="hero">
     <span class="eyebrow">Reșița Nuclear · PET/CT</span>
-    <h1>PET/CT digital United Imaging uMI 550</h1>
-    <p class="sub">Sistemul PET/CT selectat și contractat pentru clinica Medima Reșița Nuclear.</p>
-    <div class="meta">
-      <span><b>Producător:</b> Shanghai United Imaging Healthcare Co., Ltd.</span>
-      <span><b>Furnizor:</b> Fusion Med S.R.L.</span>
-      <span><b>Contract:</b> 29.09.2026</span>
+    <h1>PET/CT digital uMI 550: un examen whole-body în doar 3–4 poziții de pat</h1>
+    <p class="sub">Câmpul axial de 24 cm, detectorul digital și reconstrucția asistată de AI înseamnă examinări mai scurte pentru pacient, imagini mai clare pentru medic și leziuni mici detectate mai sigur.</p>
+    <div class="kpis">
+      <div class="kpi"><b>24 cm</b><span>câmp axial PET</span></div>
+      <div class="kpi"><b>3–4</b><span>poziții de pat pentru whole-body</span></div>
+      <div class="kpi"><b>2,9 mm</b><span>rezoluție spațială (NEMA)</span></div>
+      <div class="kpi"><b>375 ps</b><span>rezoluție temporală TOF</span></div>
+      <div class="kpi"><b>80 slice</b><span>CT integrat</span></div>
     </div>
   </div>
 
   <section>
-    <span class="sec-tag">Specificații</span>
-    <h2>Performanțele sistemului</h2>
-    <div class="spec">
-      <div class="spec-row"><div>Tehnologie PET</div><div>Digital SiPM (ILG)</div></div>
-      <div class="spec-row"><div>Acoperire axială (AFOV)</div><div>24 cm</div></div>
-      <div class="spec-row"><div>Rezoluție temporală TOF</div><div>375 ps</div></div>
-      <div class="spec-row"><div>CT integrat</div><div>80 slice</div></div>
-      <div class="spec-row"><div>Reconstrucție / AI</div><div>HYPER DPR, Deep Recon, KARL 3D</div></div>
+    <span class="sec-tag">Pentru pacient</span>
+    <h2>Mai puțin timp pe masă, mai mult confort</h2>
+    <div class="ben">
+      <div class="ben-card"><h3>Examinare mai rapidă</h3><p>Datorită câmpului axial de 240 mm și vitezei de scanare, un examen whole-body se încheie în 3–4 poziții de pat.</p></div>
+      <div class="ben-card"><h3>Doză redusă la CT</h3><p>Reconstrucția KARL 3D, Deep Recon și selecția automată a parametrilor de expunere (Auto ALARA kVp și mA) mențin calitatea imaginii la doze substanțial mai mici.</p></div>
+      <div class="ben-card"><h3>Imagini fără artefacte de respirație</h3><p>HYPER Focus (algoritm AI) și gating-ul respirator digital corectează mișcarea respiratorie și reduc nealinierea dintre PET și CT.</p></div>
+      <div class="ben-card"><h3>Mișcarea capului, compensată automat</h3><p>Algoritmul Head Motion Correction restabilește calitatea imaginilor cerebrale și crește încrederea în diagnostic.</p></div>
+    </div>
+  </section>
+
+  <section>
+    <span class="sec-tag">Pentru medic</span>
+    <h2>Detecție mai fină și evaluarea răspunsului la tratament</h2>
+    <div class="ben">
+      <div class="ben-card"><h3>Leziuni mici, vizibile</h3><p>Detector digital SiPM cu ghid de lumină integrat (ILG), cristale LYSO de 2,76 mm și 84 de inele de detecție.</p>
+        <ul><li><b>TOF 375 ps</b>: localizare mai precisă, mai puțin zgomot</li><li><b>HYPER DPR</b>: reconstrucție cu rețea neurală, contrast mai mare</li><li><b>Matrice 600 × 600</b>: cuantificare precisă</li></ul></div>
+      <div class="ben-card"><h3>Oncologie, de la stadializare la monitorizare</h3><p>Aplicația MM Oncology urmărește pacientul pe până la 10 momente de examinare, cu propagarea automată a leziunilor.</p>
+        <ul><li>Evaluarea răspunsului după criteriile <b>PERCIST</b> și <b>RECIST</b></li><li><b>Scor Deauville</b> pentru limfoame</li><li>SUVpeak, volum tumoral metabolic (MTV), TLG</li></ul></div>
+      <div class="ben-card"><h3>Cuantificare avansată</h3><p>uKinetics permite scanarea whole-body în mai multe treceri și analiza parametrică directă în timpul reconstrucției.</p></div>
+      <div class="ben-card"><h3>CT complet, nu doar pentru corecție</h3><p>CT de 80 slice, felie minimă de 0,55 mm, reducerea artefactelor metalice (MAC) și scanare cardiacă sincronizată EKG, cu 14 aplicații CT de postprocesare incluse.</p></div>
+    </div>
+  </section>
+
+  <section>
+    <span class="sec-tag">Pentru radioterapie și operare</span>
+    <h2>Gândit pentru tot traseul pacientului oncologic</h2>
+    <div class="ben">
+      <div class="ben-card"><h3>Planificare de radioterapie</h3><p>Pachet RT și masă plată compatibilă cu sistemele de indexare Varian și Elekta: poziționare reproductibilă între PET/CT și tratament.</p></div>
+      <div class="ben-card"><h3>Control de calitate fără surse radioactive</h3><p>uCare iQC automatizează controlul de calitate PET, reduce expunerea operatorilor și costurile de operare.</p></div>
+      <div class="ben-card"><h3>Laborator cald complet</h3><p>Injector cu fracționare automată a dozei și accesoriile de hot lab, incluse în configurație.</p></div>
+      <div class="ben-card"><h3>Actualizări și garanție</h3><p>Garanție de 24 de luni de la punerea în funcțiune, cu actualizări software gratuite pe toată perioada garanției.</p></div>
     </div>
   </section>
 
@@ -106,11 +148,11 @@ body.locked{overflow:hidden}
     <span class="sec-tag">Configurație</span>
     <h2>Ce include contractul</h2>
     <div class="inc">
-      <div class="inc-card"><div><b>Sistem PET/CT digital uMI 550</b></div></div>
+      <div class="inc-card"><div><b>Sistem PET/CT digital uMI 550</b><span>producător United Imaging Healthcare</span></div></div>
       <div class="inc-card"><div><b>Server de postprocesare uOmnispace S</b><span>2 CCU</span></div></div>
       <div class="inc-card"><div><b>3 stații de lucru PC</b><span>fiecare cu 2 monitoare de diagnostic</span></div></div>
       <div class="inc-card"><div><b>HOT LAB complet</b></div></div>
-      <div class="inc-card"><div><b>Livrare, instalare și punere în funcțiune</b><span>inclusiv instruirea personalului operator</span></div></div>
+      <div class="inc-card"><div><b>Livrare, instalare și punere în funcțiune</b><span>inclusiv instruirea personalului</span></div></div>
       <div class="inc-card"><div><b>Garanție 24 de luni</b></div></div>
     </div>
   </section>
